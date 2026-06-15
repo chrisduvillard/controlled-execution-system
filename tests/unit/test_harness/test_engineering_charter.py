@@ -22,6 +22,15 @@ def test_engineering_charter_rejects_speculative_complexity() -> None:
     assert "configurability" in charter
 
 
+def test_engineering_charter_prefers_existing_capabilities_first() -> None:
+    charter = ENGINEERING_CHARTER.lower()
+
+    assert "standard library" in charter
+    assert "native platform" in charter
+    assert "existing dependencies" in charter
+    assert "before new dependencies" in charter
+
+
 def test_attach_engineering_charter_prepends_updated_charter_once() -> None:
     prompt = attach_engineering_charter("Task body")
 

@@ -70,6 +70,28 @@ def test_completion_gate_requires_complexity_notes() -> None:
     assert "unnecessary complexity" in prompt
 
 
+def test_simplicity_guard_prioritizes_existing_capabilities() -> None:
+    guard = SIMPLICITY_GUARD_INSTRUCTIONS.lower()
+
+    assert "standard library" in guard
+    assert "native platform" in guard
+    assert "already-installed dependency" in guard
+    assert "new dependency" in guard
+    assert "security" in guard
+    assert "accessibility" in guard
+
+
+def test_completion_gate_tracks_known_simplification_ceiling() -> None:
+    prompt = build_completion_gate_prompt_fragment_from_values(
+        acceptance_criteria=["A tiny CLI works"],
+        verification_sensors=["test_pass"],
+    ).lower()
+
+    assert "known ceiling" in prompt
+    assert "upgrade trigger" in prompt
+    assert "complexity_notes.why_not_simpler" in prompt
+
+
 def test_normalize_runtime_execution_accepts_wrapped_model_dump() -> None:
     class RuntimeResult:
         def model_dump(self, *, mode: str) -> dict[str, object]:

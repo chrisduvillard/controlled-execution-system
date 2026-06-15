@@ -18,11 +18,16 @@ SIMPLICITY_GUARD_INSTRUCTIONS = """\
 ## Simplicity Guard
 
 Prefer the smallest boring solution that satisfies the acceptance criteria.
-Do not add frameworks, services, layers, abstractions, dependencies, background jobs,
+Before building, climb the existing-capability ladder: does this need to exist;
+can the standard library, native platform, or an already-installed dependency cover it;
+can this be a direct edit instead of a new abstraction?
+Do not add frameworks, services, layers, abstractions, a new dependency, background jobs,
 configuration systems, or architectural rewrites unless the task clearly requires them.
+Do not simplify away security, accessibility, trust-boundary validation, or required tests.
 Before editing, inspect existing patterns and reuse them. If you introduce complexity,
-state why the simpler alternative was insufficient and include proof in
-`complexity_notes`.
+state why the simpler alternative was insufficient and include proof in `complexity_notes`.
+If a deliberate simplification has a known ceiling, record the ceiling and upgrade trigger
+in `complexity_notes.why_not_simpler`.
 """
 
 COMPLETION_CLAIM_INSTRUCTIONS = """\
@@ -57,7 +62,7 @@ Schema (emit one such block, no markdown wrapping the JSON):
     "new_abstractions": ["<new layer/helper/class introduced, or empty if none>"],
     "new_dependencies": ["<new package/tool/service introduced, or empty if none>"],
     "simpler_alternative_considered": "<simplest viable alternative considered>",
-    "why_not_simpler": "<why added complexity was necessary, or 'No extra complexity added.'>"
+    "why_not_simpler": "<why added complexity was necessary, or 'No extra complexity added.' If a deliberate simplification has a known ceiling, include the ceiling and upgrade trigger here.>"
   },
   "open_questions": ["<anything you are unsure about>"],
   "scope_deviations": ["<anything you changed beyond the stated scope>"]

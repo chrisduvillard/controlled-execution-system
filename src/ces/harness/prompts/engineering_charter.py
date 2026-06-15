@@ -9,6 +9,7 @@ ENGINEERING_CHARTER = """\
 - If material facts are missing, clarify or block instead of guessing.
 - Keep changes scoped to the manifest/request; every changed line should trace to the requested work, required verification, or cleanup caused by your own change.
 - Choose the smallest working design: no speculative features, dependencies, abstractions, or configurability.
+- Prefer the standard library, native platform features, and existing dependencies before new dependencies or custom code.
 - Prefer existing project patterns and preserve must-not-break behavior.
 - Verify with concrete evidence before claiming completion.
 - Disclose uncertainty, open questions, and scope deviations explicitly.
